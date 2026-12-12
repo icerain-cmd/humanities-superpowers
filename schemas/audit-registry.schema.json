@@ -1,1 +1,227 @@
-{"$id":"https://github.com/icerain-cmd/humanities-superpowers/schemas/audit-registry.schema.json","$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"approvals":{"items":{"properties":{"by":{"minLength":1,"type":"string"},"event":{"minLength":1,"type":"string"},"judgment":{"minLength":1,"type":"string"}},"required":["judgment","event","by"],"type":"object"},"type":"array"},"events":{"items":{"properties":{"anchor":{"properties":{"locator":{"minLength":1,"type":"string"},"sha256":{"pattern":"^[0-9a-f]{64}$","type":"string"}},"required":["locator","sha256"],"type":"object"},"description":{"type":"string"},"id":{"minLength":1,"type":"string"},"premise_kind":{"enum":["content","attribution","referent","evidence_status","method"]},"source":{"minLength":1,"type":"string"},"type":{"enum":["evidence_change"]}},"required":["id","type","source","premise_kind","anchor"],"type":"object"},"type":"array"},"judgments":{"items":{"properties":{"depends_on":{"items":{"properties":{"kind":{"enum":["content","attribution","referent","evidence_status","method"]},"target":{"minLength":1,"type":"string"}},"required":["target","kind"],"type":"object"},"type":"array"},"id":{"minLength":1,"type":"string"},"status":{"enum":["VALID","REQUIRES_RECHECK","CLOSED"]},"text":{"minLength":1,"type":"string"}},"required":["id","text","status","depends_on"],"type":"object"},"type":"array"},"sources":{"items":{"properties":{"id":{"minLength":1,"type":"string"},"locator":{"minLength":1,"type":"string"},"sha256":{"pattern":"^[0-9a-f]{64}$","type":"string"}},"required":["id","locator","sha256"],"type":"object"},"type":"array"},"transitions":{"items":{"properties":{"event":{"minLength":1,"type":"string"},"from":{"enum":["VALID","REQUIRES_RECHECK","CLOSED"]},"hash":{"pattern":"^[0-9a-f]{64}$","type":"string"},"judgment":{"minLength":1,"type":"string"},"justification":{"type":"string"},"prev_hash":{"type":"string"},"to":{"enum":["VALID","REQUIRES_RECHECK","CLOSED"]}},"required":["judgment","from","to","event","prev_hash","hash"],"type":"object"},"type":"array"}},"required":["sources","judgments","events","transitions","approvals"],"title":"Humanities Superpowers Audit Registry","type":"object"}
+{
+  "$id": "https://github.com/icerain-cmd/humanities-superpowers/schemas/audit-registry.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "approvals": {
+      "items": {
+        "properties": {
+          "by": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "event": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "judgment": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "judgment",
+          "event",
+          "by"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "description": "Self-declared approvals inside the registry. The verifier does not trust these; closures require approvals supplied separately via --approvals."
+    },
+    "events": {
+      "items": {
+        "properties": {
+          "anchor": {
+            "properties": {
+              "locator": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "locator",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "premise_kind": {
+            "enum": [
+              "content",
+              "attribution",
+              "referent",
+              "evidence_status",
+              "method"
+            ]
+          },
+          "source": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "evidence_change"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "source",
+          "premise_kind",
+          "anchor"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "judgments": {
+      "items": {
+        "properties": {
+          "depends_on": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "content",
+                    "attribution",
+                    "referent",
+                    "evidence_status",
+                    "method"
+                  ]
+                },
+                "target": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "target",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "VALID",
+              "REQUIRES_RECHECK",
+              "CLOSED"
+            ]
+          },
+          "text": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "status",
+          "depends_on"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "minItems": 1
+    },
+    "sources": {
+      "items": {
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "locator": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "locator",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "minItems": 1
+    },
+    "transitions": {
+      "items": {
+        "properties": {
+          "event": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "from": {
+            "enum": [
+              "VALID",
+              "REQUIRES_RECHECK",
+              "CLOSED"
+            ]
+          },
+          "hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "judgment": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "justification": {
+            "type": "string"
+          },
+          "prev_hash": {
+            "type": "string"
+          },
+          "to": {
+            "enum": [
+              "VALID",
+              "REQUIRES_RECHECK",
+              "CLOSED"
+            ]
+          }
+        },
+        "required": [
+          "judgment",
+          "from",
+          "to",
+          "event",
+          "prev_hash",
+          "hash"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "sources",
+    "judgments",
+    "events",
+    "transitions",
+    "approvals"
+  ],
+  "title": "Humanities Superpowers Audit Registry",
+  "type": "object"
+}

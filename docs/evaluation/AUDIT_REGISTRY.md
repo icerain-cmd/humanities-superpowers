@@ -61,23 +61,45 @@ Schema: `schemas/audit-registry.schema.json`. Verifier:
 
 ## What PASS means
 
-`PASS` means record consistency only. It does not mean the interpretation is
-correct. The verifier checks:
+Three outcomes: `PASS` (exit 0), `FAIL` (exit 1), and `INCONCLUSIVE`
+(exit 2). `PASS` means record consistency only. It does not mean the
+interpretation is correct. Anything that cannot be checked is
+`INCONCLUSIVE`, never a `PASS`.
 
-1. Referential integrity of dependency targets and event sources.
-2. Anchor presence on every source and evidence event.
-3. Bounded invalidation: for each evidence event, the set of reopened
+A locator string inside the submitted record is a claim, not evidence.
+Anchors are verified against actual files under `--evidence-root`
+(`sha256` recomputed and compared); a missing file or a remote locator is
+`INCONCLUSIVE`, a hash mismatch is `FAIL`. Researcher approvals are read
+from `--approvals`, a file separate from the submitted registry, and each
+approval carries its own anchored reference. Approvals recorded inside the
+registry are self-declared and are not trusted; closures without an external
+approvals file are `INCONCLUSIVE`, and closures absent from a supplied
+external approvals file are `FAIL`. The CLI validates the registry against
+`schemas/audit-registry.schema.json` before any other check, so an empty or
+incomplete record fails instead of passing vacuously.
+
+The verifier checks:
+
+1. Schema validity of the submitted registry.
+2. Referential integrity of dependency targets, event sources, and every
+   transition's judgment and event (unregistered events are failures).
+3. External anchors on every source, evidence event, and approval,
+   recomputed from the evidence files.
+4. Bounded invalidation: for each evidence event, the set of reopened
    judgments equals the set reachable from the changed premise through the
    recorded dependency graph. Missing reopens and unjustified extra reopens
    are both failures; extra reopens require a recorded justification.
-4. No closure without researcher approval.
-5. Hash-chain integrity of the transition log.
-6. Current status matches the last transition.
+5. No closure without external researcher approval.
+6. Hash-chain integrity of the transition log.
+7. Current status matches the last transition.
 
-The seeded-fault test injects six violation kinds into a small fictional
-registry (missing reopen, unjustified reopen, unapproved closure, broken
-anchor, silent log edit, status mismatch) and confirms all six are detected
-while the clean registry passes.
+The seeded-fault test (`tests/audit/test_audit_registry.py`, wired into CI)
+injects violations into a small fictional registry and confirms none of
+them passes: missing reopen, unjustified reopen, unapproved closure, broken
+anchor, silent log edit, status mismatch, an empty registry, a well-formed
+hash pointing at a nonexistent locator, a transition citing an unregistered
+event, and a self-declared internal approval. The test exits nonzero on any
+unexpected outcome.
 
 ## Adoption test (to be pre-registered before running)
 
