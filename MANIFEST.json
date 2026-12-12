@@ -85,8 +85,8 @@
     },
     {
       "path": ".github/workflows/validate.yml",
-      "sha256": "1797cdafa05e8e9f6e6fd841963858878f050c5ec44f85532b8961870ec393aa",
-      "bytes": 878
+      "sha256": "3d78eb115db47d6f3dda9b6ce55dd149f3e7c6b78a0ec8570b710bb52773ef9e",
+      "bytes": 822
     },
     {
       "path": ".gitignore",
@@ -235,8 +235,8 @@
     },
     {
       "path": "docs/evaluation/AUDIT_REGISTRY.md",
-      "sha256": "e80e47849b49788005e74ae9205604f5752ecdfaf192e3b52bb6dd75cfef15bc",
-      "bytes": 6825
+      "sha256": "a1d8d905edb679ef6dcf5d1cc794a0062144588549b7fed3f27c1a3c40fb6010",
+      "bytes": 6851
     },
     {
       "path": "docs/evaluation/EFFECTIVENESS_AND_OPERATING_POLICY.md",
@@ -700,8 +700,8 @@
     },
     {
       "path": "scripts/run_integrated_tests.py",
-      "sha256": "3d63b057e2ec1afe0a4730535714f4147d8581577eb8f8aaa1849923374b34e9",
-      "bytes": 3930
+      "sha256": "7dfb8c7c55a027f716a8e72e1c251b2450cccc9c57c7d6c12ae474d5609fd423",
+      "bytes": 4185
     },
     {
       "path": "scripts/run_v2_tests.py",

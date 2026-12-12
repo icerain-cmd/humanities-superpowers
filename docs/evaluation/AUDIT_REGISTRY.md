@@ -93,7 +93,7 @@ The verifier checks:
 6. Hash-chain integrity of the transition log.
 7. Current status matches the last transition.
 
-The seeded-fault test (`tests/audit/test_audit_registry.py`, wired into CI)
+The seeded-fault test (`tests/audit/test_audit_registry.py`, run by the integrated test runner in CI)
 injects violations into a small fictional registry and confirms none of
 them passes: missing reopen, unjustified reopen, unapproved closure, broken
 anchor, silent log edit, status mismatch, an empty registry, a well-formed
