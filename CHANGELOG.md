@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+### Added
+
+- Audit registry (`schemas/audit-registry.schema.json`,
+  `scripts/audit_registry.py`, `tests/audit/test_audit_registry.py`):
+  dependency-bounded invalidation as a record format with an external
+  verifier. `PASS` means record consistency only. Design and the negative
+  prompt-rule results that motivate it are recorded in
+  `docs/evaluation/AUDIT_REGISTRY.md`. Status remains `EXPERIMENTAL_ONLY`;
+  the default policy is unchanged (`OFF`).
+
 ## Effectiveness evaluation — 2026-09-16
 
 Not a release. This entry records the first completed effectiveness evaluation
