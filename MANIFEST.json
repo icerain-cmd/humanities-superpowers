@@ -1,7 +1,7 @@
 {
   "name": "humanities-superpowers",
   "version": "2.1.0",
-  "file_count": 233,
+  "file_count": 234,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -232,6 +232,11 @@
       "path": "docs/SKILL_SCHEMA.md",
       "sha256": "878352f811f379e9a96575373afd232888dbe404062da13a263eb34fcae4ace8",
       "bytes": 1010
+    },
+    {
+      "path": "docs/evaluation/AUDIT_ADOPTION_RESULTS.md",
+      "sha256": "09c9e99340960b8abb091479cda29241c9d2009f099af8a7fa0652ea7cccbfe3",
+      "bytes": 1773
     },
     {
       "path": "docs/evaluation/AUDIT_REGISTRY.md",
