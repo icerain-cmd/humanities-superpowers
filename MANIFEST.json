@@ -1,7 +1,7 @@
 {
   "name": "humanities-superpowers",
   "version": "2.1.0",
-  "file_count": 239,
+  "file_count": 244,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -237,6 +237,11 @@
       "path": "docs/design/RESEARCHER_PRODUCT.md",
       "sha256": "ffe3a49381a8c92e29af3c8ae33a856dcbbc4e670abee16c0dc8aec5a7ceb6cf",
       "bytes": 2181
+    },
+    {
+      "path": "docs/design/REVISION_WORKBENCH.md",
+      "sha256": "cbf0ff4285deb72d6d4b5bf723095adf0c6c8e9a10b6779bd8d7d17571f272a7",
+      "bytes": 1576
     },
     {
       "path": "docs/evaluation/AUDIT_ADOPTION_RESULTS.md",
@@ -579,6 +584,16 @@
       "bytes": 938
     },
     {
+      "path": "examples/revision-workbench/items.json",
+      "sha256": "32b97553808a1280eaf9867fd53e32aea8b37f1d2f06ebb711863aec2df7e619",
+      "bytes": 706
+    },
+    {
+      "path": "examples/revision-workbench/manuscript.md",
+      "sha256": "e413e9fd21492051f2a03bb9b33f9fad0f252bd47444fc7eeecdaa90e486da3e",
+      "bytes": 136
+    },
+    {
       "path": "examples/rival-interpretation-example/README.md",
       "sha256": "9b44fe4f4cbc445f9d9d0beb12bb4e5646b2f60daaea3f4f036f9102bd372d5b",
       "bytes": 477
@@ -717,6 +732,11 @@
       "path": "scripts/revision_map.py",
       "sha256": "1ee43a6e81679e18ebff14550b45de99f928bff9ee207bca6ec8b1b12682639e",
       "bytes": 3654
+    },
+    {
+      "path": "scripts/revision_workbench.py",
+      "sha256": "3b69d754e9259609a2190b7ca3466df183cf354e4c67d1da96353ef94c92ccb4",
+      "bytes": 3827
     },
     {
       "path": "scripts/run_dual_core_tests.py",
@@ -1052,6 +1072,11 @@
       "path": "tests/revision_map/test_revision_map.py",
       "sha256": "54792a014ebff678f0e67c9c1d5ec0acbf11917abd0993eef5b60e495a8371a2",
       "bytes": 834
+    },
+    {
+      "path": "tests/revision_workbench/test_revision_workbench.py",
+      "sha256": "f33ce8e28d1bbdb4994df03d352b8fe4012e1c171977aa927a4b694de2a965f9",
+      "bytes": 877
     },
     {
       "path": "vendor/obra-superpowers/LICENSE",
