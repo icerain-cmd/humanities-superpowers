@@ -75,7 +75,9 @@ approval carries its own anchored reference, the exact transition it allows
 (`from`/`to`), and a `judgment_digest` of the judgment revision it was given
 for (id, text, and dependency edges). Approving `VALID` does not approve
 `CLOSED`, and approving one wording of a judgment does not approve another;
-an approval without this binding is a failure. Approvals recorded inside the
+an approval without this binding is a failure. Approvals are
+single-use: one approval covers one closure occurrence, so closing,
+reopening, and closing again requires a second approval. Approvals recorded inside the
 registry are self-declared and are not trusted; closures without an external
 approvals file are `INCONCLUSIVE`, and closures absent from a supplied
 external approvals file are `FAIL`. The CLI validates the registry against

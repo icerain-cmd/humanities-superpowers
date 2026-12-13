@@ -152,6 +152,24 @@ def run_cases(evidence_root):
          close_j2(base_registry()),
          approvals=external_approval(bound=False))
 
+    def reopen_and_close_again(reg):
+        close_j2(reg)
+        reg["transitions"].append(
+            {"judgment": "J2", "from": "VALID", "to": "REQUIRES_RECHECK",
+             "event": "E1", "justification": "new doubt"})
+        reg["transitions"].append(
+            {"judgment": "J2", "from": "REQUIRES_RECHECK", "to": "VALID",
+             "event": "E1"})
+        reg["judgments"][0]["status"] = "VALID"
+        return seal(reg)
+
+    case("one approval reused for two closures", "FAIL",
+         reopen_and_close_again(base_registry()),
+         approvals=external_approval())
+    case("two approvals for two closures", "PASS",
+         reopen_and_close_again(base_registry()),
+         approvals=external_approval() + external_approval())
+
     reg = base_registry()
     reg["transitions"].pop(1)
     reg["judgments"][3]["status"] = "VALID"
