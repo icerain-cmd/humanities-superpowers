@@ -1,7 +1,7 @@
 {
   "name": "humanities-superpowers",
   "version": "2.1.0",
-  "file_count": 238,
+  "file_count": 239,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -14,13 +14,13 @@
       "bytes": 1286
     },
     {
-      "path": ".cursor/rules/humanities-superpowers.mdc",
-      "sha256": "595a3e181976a84b51876e4a1fa5f45672ac1a23f6c4994c16aabd7d478aea76",
+      "path": ".cursor-plugin/plugin.json",
+      "sha256": "6b0ac7abcfdde4314be4edb140cd79be10d242311bbd5d299acaae9c4ecadf20",
       "bytes": 552
     },
     {
-      "path": ".cursor-plugin/plugin.json",
-      "sha256": "6b0ac7abcfdde4314be4edb140cd79be10d242311bbd5d299acaae9c4ecadf20",
+      "path": ".cursor/rules/humanities-superpowers.mdc",
+      "sha256": "595a3e181976a84b51876e4a1fa5f45672ac1a23f6c4994c16aabd7d478aea76",
       "bytes": 552
     },
     {
@@ -237,6 +237,11 @@
       "path": "docs/design/RESEARCHER_PRODUCT.md",
       "sha256": "ffe3a49381a8c92e29af3c8ae33a856dcbbc4e670abee16c0dc8aec5a7ceb6cf",
       "bytes": 2181
+    },
+    {
+      "path": "docs/evaluation/AUDIT_ADOPTION_RESULTS.md",
+      "sha256": "09c9e99340960b8abb091479cda29241c9d2009f099af8a7fa0652ea7cccbfe3",
+      "bytes": 1773
     },
     {
       "path": "docs/evaluation/AUDIT_REGISTRY.md",
