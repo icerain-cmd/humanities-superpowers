@@ -1,7 +1,7 @@
 {
   "name": "humanities-superpowers",
   "version": "2.1.0",
-  "file_count": 233,
+  "file_count": 238,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -232,6 +232,11 @@
       "path": "docs/SKILL_SCHEMA.md",
       "sha256": "878352f811f379e9a96575373afd232888dbe404062da13a263eb34fcae4ace8",
       "bytes": 1010
+    },
+    {
+      "path": "docs/design/RESEARCHER_PRODUCT.md",
+      "sha256": "ffe3a49381a8c92e29af3c8ae33a856dcbbc4e670abee16c0dc8aec5a7ceb6cf",
+      "bytes": 2181
     },
     {
       "path": "docs/evaluation/AUDIT_REGISTRY.md",
@@ -559,6 +564,16 @@
       "bytes": 1268
     },
     {
+      "path": "examples/revision-map/jipgusi-change.json",
+      "sha256": "b6fd9e16d3e7d6ddd008ab0f377a77e45bd04843bced863dcf47bf5d3ec8f96b",
+      "bytes": 189
+    },
+    {
+      "path": "examples/revision-map/jipgusi-claims.json",
+      "sha256": "11d8b16bc42a98395635b67f3538a5937f79e50197f4752ef2e42bcdd5a6fae0",
+      "bytes": 938
+    },
+    {
       "path": "examples/rival-interpretation-example/README.md",
       "sha256": "9b44fe4f4cbc445f9d9d0beb12bb4e5646b2f60daaea3f4f036f9102bd372d5b",
       "bytes": 477
@@ -692,6 +707,11 @@
       "path": "scripts/prepare_release.py",
       "sha256": "f281f66eea84e589164c4594b148d68d71c639f206805a4da7a5fdd81d828956",
       "bytes": 809
+    },
+    {
+      "path": "scripts/revision_map.py",
+      "sha256": "1ee43a6e81679e18ebff14550b45de99f928bff9ee207bca6ec8b1b12682639e",
+      "bytes": 3654
     },
     {
       "path": "scripts/run_dual_core_tests.py",
@@ -1022,6 +1042,11 @@
       "path": "tests/return/cases.json",
       "sha256": "3797b357045a3e14a6e24c5e282aa1d22964c2ca07e31ea3e9c0b78709554800",
       "bytes": 1153
+    },
+    {
+      "path": "tests/revision_map/test_revision_map.py",
+      "sha256": "54792a014ebff678f0e67c9c1d5ec0acbf11917abd0993eef5b60e495a8371a2",
+      "bytes": 834
     },
     {
       "path": "vendor/obra-superpowers/LICENSE",

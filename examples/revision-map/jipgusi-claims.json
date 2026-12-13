@@ -1,0 +1,13 @@
+{
+  "sources": [{"id": "edition", "locator": "new-edition.txt", "sha256": "0000000000000000000000000000000000000000000000000000000000000000"}],
+  "judgments": [
+    {"id": "C1", "text": "출처 표기의 원전은 특정 문집이다", "location": "3장 2절", "status": "VALID",
+     "depends_on": [{"target": "edition", "kind": "attribution"}]},
+    {"id": "C2", "text": "독자는 출처 표기를 보고 원전을 떠올리며 수용했다", "location": "4장 1절", "status": "VALID",
+     "depends_on": [{"target": "C1", "kind": "referent"}]},
+    {"id": "C3", "text": "구절 배열이 만드는 의미 전환 분석", "location": "3장 3절", "status": "VALID",
+     "depends_on": [{"target": "edition", "kind": "content"}]},
+    {"id": "C4", "text": "원전 미확인 구절의 전승 경로 추정", "location": "3장 2절 각주", "status": "VALID",
+     "depends_on": [{"target": "edition", "kind": "evidence_status"}]}
+  ]
+}
