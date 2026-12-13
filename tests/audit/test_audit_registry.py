@@ -78,8 +78,9 @@ def close_j2(reg, internal_approval=False, to="VALID", start="REQUIRES_RECHECK")
     return seal(reg)
 
 
-def external_approval(to="VALID", digest=None, bound=True):
+def external_approval(to="VALID", digest=None, bound=True, approval_id="A-1"):
     approval = {
+        "approval_id": approval_id,
         "judgment": "J2", "event": "E1", "by": "researcher",
         "ref": "archive/approval-j2.txt",
         "sha256": h(EVIDENCE["archive/approval-j2.txt"]),
@@ -168,7 +169,15 @@ def run_cases(evidence_root):
          approvals=external_approval())
     case("two approvals for two closures", "PASS",
          reopen_and_close_again(base_registry()),
+         approvals=external_approval(approval_id="A-1")
+         + external_approval(approval_id="A-2"))
+    case("same approval entry copied twice", "FAIL",
+         reopen_and_close_again(base_registry()),
          approvals=external_approval() + external_approval())
+    no_id = external_approval()
+    del no_id[0]["approval_id"]
+    case("approval without approval_id", "FAIL",
+         close_j2(base_registry()), approvals=no_id)
 
     reg = base_registry()
     reg["transitions"].pop(1)
