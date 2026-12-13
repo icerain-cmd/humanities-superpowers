@@ -182,8 +182,21 @@ def verify(registry, evidence_root=None, approvals=None, schema_path=DEFAULT_SCH
             "closures present but no external --approvals file supplied; "
             "approvals inside the registry are not trusted")
     elif closures:
-        approved = set()
+        approved = {}  # approval tuple -> remaining uses; approvals are single-use
+        seen_approval_ids = set()
         for a in approvals:
+            # Each approval needs its own identity: copying one entry into
+            # the approvals file twice must not count as two approvals.
+            approval_id = a.get("approval_id")
+            if not approval_id:
+                failures.append(
+                    f"approval {a.get('judgment')}/{a.get('event')}: "
+                    "missing approval_id")
+                continue
+            if approval_id in seen_approval_ids:
+                failures.append(f"approval {approval_id}: duplicate approval_id")
+                continue
+            seen_approval_ids.add(approval_id)
             if a.get("judgment") not in judgments or a.get("event") not in events:
                 failures.append(
                     f"approval: unknown judgment/event {a.get('judgment')}/{a.get('event')}")
@@ -208,10 +221,14 @@ def verify(registry, evidence_root=None, approvals=None, schema_path=DEFAULT_SCH
                     f"approval {a['judgment']}/{a['event']}: "
                     "judgment_digest does not match the judgment revision")
                 continue
-            approved.add((a["judgment"], a["event"],
-                          transition["from"], transition["to"]))
+            key = (a["judgment"], a["event"],
+                   transition["from"], transition["to"])
+            approved[key] = approved.get(key, 0) + 1
         for t in closures:
-            if (t["judgment"], t.get("event"), t.get("from"), t.get("to")) not in approved:
+            key = (t["judgment"], t.get("event"), t.get("from"), t.get("to"))
+            if approved.get(key, 0) > 0:
+                approved[key] -= 1  # consume: one approval, one closure
+            else:
                 failures.append(
                     f"transition {t['judgment']} {t.get('from')}->{t['to']}: "
                     "no external researcher approval for this transition")
