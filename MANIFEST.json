@@ -1,7 +1,7 @@
 {
   "name": "humanities-superpowers",
   "version": "2.1.0",
-  "file_count": 234,
+  "file_count": 239,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -14,13 +14,13 @@
       "bytes": 1286
     },
     {
-      "path": ".cursor/rules/humanities-superpowers.mdc",
-      "sha256": "595a3e181976a84b51876e4a1fa5f45672ac1a23f6c4994c16aabd7d478aea76",
+      "path": ".cursor-plugin/plugin.json",
+      "sha256": "6b0ac7abcfdde4314be4edb140cd79be10d242311bbd5d299acaae9c4ecadf20",
       "bytes": 552
     },
     {
-      "path": ".cursor-plugin/plugin.json",
-      "sha256": "6b0ac7abcfdde4314be4edb140cd79be10d242311bbd5d299acaae9c4ecadf20",
+      "path": ".cursor/rules/humanities-superpowers.mdc",
+      "sha256": "595a3e181976a84b51876e4a1fa5f45672ac1a23f6c4994c16aabd7d478aea76",
       "bytes": 552
     },
     {
@@ -234,14 +234,19 @@
       "bytes": 1010
     },
     {
+      "path": "docs/design/RESEARCHER_PRODUCT.md",
+      "sha256": "ffe3a49381a8c92e29af3c8ae33a856dcbbc4e670abee16c0dc8aec5a7ceb6cf",
+      "bytes": 2181
+    },
+    {
       "path": "docs/evaluation/AUDIT_ADOPTION_RESULTS.md",
       "sha256": "09c9e99340960b8abb091479cda29241c9d2009f099af8a7fa0652ea7cccbfe3",
       "bytes": 1773
     },
     {
       "path": "docs/evaluation/AUDIT_REGISTRY.md",
-      "sha256": "edb9dd606be66f6fcce6667788fc3e72d85cc9d6e5fb94f366eb8d49525d026d",
-      "bytes": 7742
+      "sha256": "2900a26a86b2ce3dbd4d441004cf57f9c2fccdfc545b9d7605c43333fa64cc18",
+      "bytes": 7459
     },
     {
       "path": "docs/evaluation/EFFECTIVENESS_AND_OPERATING_POLICY.md",
@@ -564,6 +569,16 @@
       "bytes": 1268
     },
     {
+      "path": "examples/revision-map/jipgusi-change.json",
+      "sha256": "b6fd9e16d3e7d6ddd008ab0f377a77e45bd04843bced863dcf47bf5d3ec8f96b",
+      "bytes": 189
+    },
+    {
+      "path": "examples/revision-map/jipgusi-claims.json",
+      "sha256": "11d8b16bc42a98395635b67f3538a5937f79e50197f4752ef2e42bcdd5a6fae0",
+      "bytes": 938
+    },
+    {
       "path": "examples/rival-interpretation-example/README.md",
       "sha256": "9b44fe4f4cbc445f9d9d0beb12bb4e5646b2f60daaea3f4f036f9102bd372d5b",
       "bytes": 477
@@ -660,8 +675,8 @@
     },
     {
       "path": "scripts/audit_registry.py",
-      "sha256": "aaa37951a85e136ec34c5ff6012ac108f408766584f387ce640e8ca162aede97",
-      "bytes": 13739
+      "sha256": "25d1a070b9ece68dd4be0a9a620d5233109eafba0f501029be3aa0094a9bc5c4",
+      "bytes": 12889
     },
     {
       "path": "scripts/check_installation.py",
@@ -697,6 +712,11 @@
       "path": "scripts/prepare_release.py",
       "sha256": "f281f66eea84e589164c4594b148d68d71c639f206805a4da7a5fdd81d828956",
       "bytes": 809
+    },
+    {
+      "path": "scripts/revision_map.py",
+      "sha256": "1ee43a6e81679e18ebff14550b45de99f928bff9ee207bca6ec8b1b12682639e",
+      "bytes": 3654
     },
     {
       "path": "scripts/run_dual_core_tests.py",
@@ -945,8 +965,8 @@
     },
     {
       "path": "tests/audit/test_audit_registry.py",
-      "sha256": "7ec632211e55b86971a7c1b8268e8d4e8ef4b9f3c8df2137ef8a023d582c7142",
-      "bytes": 10684
+      "sha256": "76b79976f904a3f27545df58bb769905add3d3784efc77ba4f1917d14a8f325c",
+      "bytes": 9505
     },
     {
       "path": "tests/conformance/phase3b-foundation-cases.yaml",
@@ -1027,6 +1047,11 @@
       "path": "tests/return/cases.json",
       "sha256": "3797b357045a3e14a6e24c5e282aa1d22964c2ca07e31ea3e9c0b78709554800",
       "bytes": 1153
+    },
+    {
+      "path": "tests/revision_map/test_revision_map.py",
+      "sha256": "54792a014ebff678f0e67c9c1d5ec0acbf11917abd0993eef5b60e495a8371a2",
+      "bytes": 834
     },
     {
       "path": "vendor/obra-superpowers/LICENSE",
