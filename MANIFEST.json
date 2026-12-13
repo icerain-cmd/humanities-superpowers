@@ -1,7 +1,7 @@
 {
   "name": "humanities-superpowers",
   "version": "2.1.0",
-  "file_count": 229,
+  "file_count": 233,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -105,8 +105,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "521273fc4805cc791d467997a8f963a7e03295a297bdb68779c927999fbdf9be",
-      "bytes": 12564
+      "sha256": "dfe655c4758302b32527c53888158c0fdafdf9f4c80733c5c772ff387f800233",
+      "bytes": 13034
     },
     {
       "path": "CITATION.cff",
@@ -232,6 +232,11 @@
       "path": "docs/SKILL_SCHEMA.md",
       "sha256": "878352f811f379e9a96575373afd232888dbe404062da13a263eb34fcae4ace8",
       "bytes": 1010
+    },
+    {
+      "path": "docs/evaluation/AUDIT_REGISTRY.md",
+      "sha256": "2900a26a86b2ce3dbd4d441004cf57f9c2fccdfc545b9d7605c43333fa64cc18",
+      "bytes": 7459
     },
     {
       "path": "docs/evaluation/EFFECTIVENESS_AND_OPERATING_POLICY.md",
@@ -584,6 +589,11 @@
       "bytes": 41
     },
     {
+      "path": "schemas/audit-registry.schema.json",
+      "sha256": "927ba6cc9bc06c61e0ff4afe34d834c0574d4c267ecd122254099539e380d63a",
+      "bytes": 5050
+    },
+    {
       "path": "schemas/epistemic-return.schema.json",
       "sha256": "31e0ad5312679d529b7edbce46024c116642425e0f864a1d30551ed3bfb0ff62",
       "bytes": 2863
@@ -644,6 +654,11 @@
       "bytes": 2808
     },
     {
+      "path": "scripts/audit_registry.py",
+      "sha256": "25d1a070b9ece68dd4be0a9a620d5233109eafba0f501029be3aa0094a9bc5c4",
+      "bytes": 12889
+    },
+    {
       "path": "scripts/check_installation.py",
       "sha256": "e35cd45dafbaad96355b01ff90f78ec94e1fac066a08d2c2c6ea773e72827159",
       "bytes": 8699
@@ -685,8 +700,8 @@
     },
     {
       "path": "scripts/run_integrated_tests.py",
-      "sha256": "3d63b057e2ec1afe0a4730535714f4147d8581577eb8f8aaa1849923374b34e9",
-      "bytes": 3930
+      "sha256": "7dfb8c7c55a027f716a8e72e1c251b2450cccc9c57c7d6c12ae474d5609fd423",
+      "bytes": 4185
     },
     {
       "path": "scripts/run_v2_tests.py",
@@ -922,6 +937,11 @@
       "path": "templates/terminology-ledger.md",
       "sha256": "ff042ac3d6af852512151dd6f333f5dcac1b1bd0f2641dfff530e8896530336b",
       "bytes": 254
+    },
+    {
+      "path": "tests/audit/test_audit_registry.py",
+      "sha256": "76b79976f904a3f27545df58bb769905add3d3784efc77ba4f1917d14a8f325c",
+      "bytes": 9505
     },
     {
       "path": "tests/conformance/phase3b-foundation-cases.yaml",

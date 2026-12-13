@@ -51,6 +51,9 @@ def main()->int:
     v2 = subprocess.run([sys.executable, str(ROOT/'scripts/run_v2_tests.py')], cwd=ROOT, capture_output=True, text=True)
     if v2.returncode:
         errors.append('v2 conformance runner failed: ' + (v2.stdout + v2.stderr).strip())
+    audit = subprocess.run([sys.executable, str(ROOT/'tests/audit/test_audit_registry.py')], cwd=ROOT, capture_output=True, text=True)
+    if audit.returncode:
+        errors.append('audit registry tests failed: ' + (audit.stdout + audit.stderr).strip())
     if errors:
         for e in errors: print('ERROR:',e)
         print(f'FAIL: {len(errors)} integrated conformance error(s)')
