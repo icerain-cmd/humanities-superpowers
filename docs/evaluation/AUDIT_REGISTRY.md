@@ -71,7 +71,11 @@ Anchors are verified against actual files under `--evidence-root`
 (`sha256` recomputed and compared); a missing file or a remote locator is
 `INCONCLUSIVE`, a hash mismatch is `FAIL`. Researcher approvals are read
 from `--approvals`, a file separate from the submitted registry, and each
-approval carries its own anchored reference. Approvals recorded inside the
+approval carries its own anchored reference, the exact transition it allows
+(`from`/`to`), and a `judgment_digest` of the judgment revision it was given
+for (id, text, and dependency edges). Approving `VALID` does not approve
+`CLOSED`, and approving one wording of a judgment does not approve another;
+an approval without this binding is a failure. Approvals recorded inside the
 registry are self-declared and are not trusted; closures without an external
 approvals file are `INCONCLUSIVE`, and closures absent from a supplied
 external approvals file are `FAIL`. The CLI validates the registry against
@@ -89,16 +93,21 @@ The verifier checks:
    judgments equals the set reachable from the changed premise through the
    recorded dependency graph. Missing reopens and unjustified extra reopens
    are both failures; extra reopens require a recorded justification.
-5. No closure without external researcher approval.
-6. Hash-chain integrity of the transition log.
-7. Current status matches the last transition.
+5. No closure without external researcher approval bound to that exact
+   transition and judgment revision.
+6. Transition continuity: each judgment's next transition starts where its
+   previous transition ended (`to` -> `from`).
+7. Hash-chain integrity of the transition log.
+8. Current status matches the last transition.
 
 The seeded-fault test (`tests/audit/test_audit_registry.py`, run by the integrated test runner in CI)
 injects violations into a small fictional registry and confirms none of
 them passes: missing reopen, unjustified reopen, unapproved closure, broken
 anchor, silent log edit, status mismatch, an empty registry, a well-formed
 hash pointing at a nonexistent locator, a transition citing an unregistered
-event, and a self-declared internal approval. The test exits nonzero on any
+event, a self-declared internal approval, a discontinuous transition
+sequence, and an approval given for a different transition or judgment
+revision than the one recorded. The test exits nonzero on any
 unexpected outcome.
 
 ## Adoption test (to be pre-registered before running)

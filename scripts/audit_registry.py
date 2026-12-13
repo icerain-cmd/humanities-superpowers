@@ -34,6 +34,17 @@ def entry_hash(entry, prev_hash):
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
+def judgment_digest(judgment):
+    """Digest of the exact judgment revision an approval refers to.
+
+    Covers id, text, and dependency edges; status is excluded because the
+    approved transition is what changes it.
+    """
+    payload = {k: judgment.get(k) for k in ("id", "text", "depends_on")}
+    blob = json.dumps(payload, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
 def expected_reopen(registry, event):
     """Judgments reachable from the changed premise through recorded edges."""
     judgments = {j["id"]: j for j in registry["judgments"]}
@@ -182,12 +193,39 @@ def verify(registry, evidence_root=None, approvals=None, schema_path=DEFAULT_SCH
             check_anchor(f"approval {a['judgment']}/{a['event']}",
                          a.get("ref"), a.get("sha256"),
                          evidence_root, failures, inconclusive)
-            approved.add((a["judgment"], a["event"]))
-        for t in closures:
-            if (t["judgment"], t.get("event")) not in approved:
+            # An approval must name the exact transition it allows and the
+            # exact judgment revision it was given for. Approving VALID does
+            # not approve CLOSED, and approving one wording of a judgment
+            # does not approve another.
+            transition = a.get("transition") or {}
+            if transition.get("from") is None or transition.get("to") is None:
                 failures.append(
-                    f"transition {t['judgment']}->{t['to']}: "
-                    "no external researcher approval")
+                    f"approval {a['judgment']}/{a['event']}: "
+                    "not bound to an allowed transition (from/to)")
+                continue
+            if a.get("judgment_digest") != judgment_digest(judgments[a["judgment"]]):
+                failures.append(
+                    f"approval {a['judgment']}/{a['event']}: "
+                    "judgment_digest does not match the judgment revision")
+                continue
+            approved.add((a["judgment"], a["event"],
+                          transition["from"], transition["to"]))
+        for t in closures:
+            if (t["judgment"], t.get("event"), t.get("from"), t.get("to")) not in approved:
+                failures.append(
+                    f"transition {t['judgment']} {t.get('from')}->{t['to']}: "
+                    "no external researcher approval for this transition")
+
+    # Transition continuity: each judgment's next transition must start
+    # where its previous transition ended.
+    last_to = {}
+    for t in transitions:
+        jid = t.get("judgment")
+        if jid in last_to and t.get("from") != last_to[jid]:
+            failures.append(
+                f"transition {jid}: discontinuity, previous transition ended "
+                f"at {last_to[jid]} but this one starts from {t.get('from')}")
+        last_to[jid] = t.get("to")
 
     prev = "GENESIS"
     for t in transitions:

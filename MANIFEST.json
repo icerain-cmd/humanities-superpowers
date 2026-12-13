@@ -235,8 +235,8 @@
     },
     {
       "path": "docs/evaluation/AUDIT_REGISTRY.md",
-      "sha256": "a1d8d905edb679ef6dcf5d1cc794a0062144588549b7fed3f27c1a3c40fb6010",
-      "bytes": 6851
+      "sha256": "2900a26a86b2ce3dbd4d441004cf57f9c2fccdfc545b9d7605c43333fa64cc18",
+      "bytes": 7459
     },
     {
       "path": "docs/evaluation/EFFECTIVENESS_AND_OPERATING_POLICY.md",
@@ -655,8 +655,8 @@
     },
     {
       "path": "scripts/audit_registry.py",
-      "sha256": "2cf89ef969bfdce1d273967782c7a7c2551fb5b938eeb740fe56372158bb9714",
-      "bytes": 10991
+      "sha256": "25d1a070b9ece68dd4be0a9a620d5233109eafba0f501029be3aa0094a9bc5c4",
+      "bytes": 12889
     },
     {
       "path": "scripts/check_installation.py",
@@ -940,8 +940,8 @@
     },
     {
       "path": "tests/audit/test_audit_registry.py",
-      "sha256": "70fb28fadfbd37da924784c950546feba7c9866145650de5ee8b75e1b15e22ab",
-      "bytes": 8413
+      "sha256": "76b79976f904a3f27545df58bb769905add3d3784efc77ba4f1917d14a8f325c",
+      "bytes": 9505
     },
     {
       "path": "tests/conformance/phase3b-foundation-cases.yaml",

@@ -18,7 +18,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "scripts"))
-from audit_registry import seal, verify  # noqa: E402
+from audit_registry import judgment_digest, seal, verify  # noqa: E402
 
 EVIDENCE = {
     "archive/speech.txt": "speech text",
@@ -69,19 +69,29 @@ def base_registry():
     return seal(reg)
 
 
-def close_j2(reg, internal_approval=False):
+def close_j2(reg, internal_approval=False, to="VALID", start="REQUIRES_RECHECK"):
     reg["transitions"].append(
-        {"judgment": "J2", "from": "REQUIRES_RECHECK", "to": "VALID", "event": "E1"})
-    reg["judgments"][0]["status"] = "VALID"
+        {"judgment": "J2", "from": start, "to": to, "event": "E1"})
+    reg["judgments"][0]["status"] = to
     if internal_approval:
         reg["approvals"] = [{"judgment": "J2", "event": "E1", "by": "researcher"}]
     return seal(reg)
 
 
-EXTERNAL_APPROVALS = [{
-    "judgment": "J2", "event": "E1", "by": "researcher",
-    "ref": "archive/approval-j2.txt", "sha256": h(EVIDENCE["archive/approval-j2.txt"]),
-}]
+def external_approval(to="VALID", digest=None, bound=True):
+    approval = {
+        "judgment": "J2", "event": "E1", "by": "researcher",
+        "ref": "archive/approval-j2.txt",
+        "sha256": h(EVIDENCE["archive/approval-j2.txt"]),
+    }
+    if bound:
+        approval["transition"] = {"from": "REQUIRES_RECHECK", "to": to}
+        approval["judgment_digest"] = digest or judgment_digest(
+            base_registry()["judgments"][0])
+    return [approval]
+
+
+EXTERNAL_APPROVALS = external_approval()
 
 
 def outcome(failures, inconclusive):
@@ -127,6 +137,20 @@ def run_cases(evidence_root):
     case("closure, external approval anchor missing", "INCONCLUSIVE",
          close_j2(base_registry()),
          approvals=[dict(EXTERNAL_APPROVALS[0], ref="archive/nope.txt")])
+
+    case("transition discontinuity (REQUIRES_RECHECK then from CLOSED)", "FAIL",
+         close_j2(base_registry(), start="CLOSED"),
+         approvals=[dict(external_approval()[0],
+                         transition={"from": "CLOSED", "to": "VALID"})])
+    case("approval for VALID does not approve CLOSED", "FAIL",
+         close_j2(base_registry(), to="CLOSED"),
+         approvals=external_approval(to="VALID"))
+    case("approval digest for another judgment revision", "FAIL",
+         close_j2(base_registry()),
+         approvals=external_approval(digest=h("other wording")))
+    case("approval not bound to a transition", "FAIL",
+         close_j2(base_registry()),
+         approvals=external_approval(bound=False))
 
     reg = base_registry()
     reg["transitions"].pop(1)
