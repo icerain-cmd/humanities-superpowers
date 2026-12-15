@@ -1,6 +1,12 @@
 # Audit registry: adoption as an audit standard, not a prompt rule
 
-Status: `EXPERIMENTAL_ONLY`. This document records why the dependency-bounded
+Status: `EXPERIMENTAL_ONLY`, default OFF, no adoption basis. The project
+downscaled to a one-page checklist as its recommended deliverable after
+test 13 (2026-12-15) found the revision workbench no better than the
+checklist on any preregistered metric; this registry is kept for the
+record, not recommended for use. See
+[`RESUBMISSION_CHECKLIST_TEST13.md`](RESUBMISSION_CHECKLIST_TEST13.md).
+This document records why the dependency-bounded
 invalidation rule is proposed as a record format with an external verifier,
 rather than as an instruction added to a prompt.
 

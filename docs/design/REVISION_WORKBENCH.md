@@ -1,5 +1,14 @@
 # Revision workbench: reviewer comments to revised manuscript and response
 
+Status: `EXPERIMENTAL_ONLY`, default OFF, no adoption basis. In the
+preregistered test 13 (2026-12-15), the workbench was not better than a
+one-page checklist on any metric, so the project downscaled: the
+recommended deliverable is now
+[`docs/RESUBMISSION_CHECKLIST.md`](../RESUBMISSION_CHECKLIST.md). This
+document and the workbench code are kept for the record and further
+testing, not recommended for use. See
+[`docs/evaluation/RESUBMISSION_CHECKLIST_TEST13.md`](../evaluation/RESUBMISSION_CHECKLIST_TEST13.md).
+
 HSP narrowed: not an AI that helps write papers, but an AI that connects
 reviewer comments to manuscript revisions and the response letter. The
 differentiator is not rewriting sentences; it is answering, from the revised
