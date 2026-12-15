@@ -13,6 +13,29 @@ It provides 13 core research skills and one Level 3 router that selects the smal
 
 Version 2.1.0, **Dual-Core**, adds a vendored engineering core for software work beside the unchanged research protocol. Version 2.0, **Fricturn**, made interpretive friction, traceable scholarly judgment, and epistemic return explicit. AI provides fluency; humanities provides friction. Neither addition replaces the project's primary identity: **Use AI without surrendering scholarly judgment.**
 
+## Recommended output: the resubmission checklist
+
+The project's recommended deliverable is a one-page
+[resubmission preparation checklist](docs/RESUBMISSION_CHECKLIST.md)
+(Korean): ten checks to run between receiving reviewer comments and
+writing the response letter.
+
+This is a deliberate downscale. In a preregistered comparison (test 13,
+2026-12-15: one real 25-page manuscript, 13 simulated reviewer comments,
+generic vs checklist vs revision workbench, three runs each), the workbench
+was not better than the checklist on any preregistered metric — false
+"reflected" claims 0 in all conditions, missed revisions 0 in all
+conditions, decision-rights overreach generic 3, checklist 1, workbench 3.
+That does not prove the checklist is better; it means there is no adoption
+basis for the heavier tooling. See
+[the test record](docs/evaluation/RESUBMISSION_CHECKLIST_TEST13.md),
+including its limits (simulated comments, one model, one manuscript).
+
+The revision workbench, revision map, and audit registry remain in the
+repository as experimental, default-OFF components with no adoption basis.
+They are kept for the record and for further testing, not recommended for
+use.
+
 ## Critical testing invited
 
 The initial goal is to recruit **10 humanities researchers** willing to test one research skill on a real project and report where the framework is too rigid, too technical, or methodologically weak. For Fricturn, criticism is especially valuable where the protocol misidentifies scholarly friction, over-formalizes ordinary interpretation, or obscures rather than preserves human judgment.

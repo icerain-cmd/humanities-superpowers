@@ -9,7 +9,8 @@ draft that never marks unmade revisions as done.
 
 The audit registry verifier stays behind this tool as a record checker;
 this map is the researcher-facing surface. Status: EXPERIMENTAL_ONLY,
-default OFF.
+default OFF, no adoption basis (see
+docs/evaluation/RESUBMISSION_CHECKLIST_TEST13.md).
 """
 import argparse
 import json

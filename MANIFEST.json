@@ -1,7 +1,7 @@
 {
   "name": "humanities-superpowers",
   "version": "2.1.0",
-  "file_count": 244,
+  "file_count": 246,
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
@@ -14,13 +14,13 @@
       "bytes": 1286
     },
     {
-      "path": ".cursor-plugin/plugin.json",
-      "sha256": "6b0ac7abcfdde4314be4edb140cd79be10d242311bbd5d299acaae9c4ecadf20",
+      "path": ".cursor/rules/humanities-superpowers.mdc",
+      "sha256": "595a3e181976a84b51876e4a1fa5f45672ac1a23f6c4994c16aabd7d478aea76",
       "bytes": 552
     },
     {
-      "path": ".cursor/rules/humanities-superpowers.mdc",
-      "sha256": "595a3e181976a84b51876e4a1fa5f45672ac1a23f6c4994c16aabd7d478aea76",
+      "path": ".cursor-plugin/plugin.json",
+      "sha256": "6b0ac7abcfdde4314be4edb140cd79be10d242311bbd5d299acaae9c4ecadf20",
       "bytes": 552
     },
     {
@@ -155,13 +155,13 @@
     },
     {
       "path": "README.ko.md",
-      "sha256": "7daf36a813b0d8b6191ac8533c6af1e593a5b40837f21a64604e0a0a206e02a1",
-      "bytes": 15478
+      "sha256": "bd0fd78ea8bc57c412ef1da8678f0a563fe87598795b650346126cb2cbd5709b",
+      "bytes": 16697
     },
     {
       "path": "README.md",
-      "sha256": "7a12ca21fcfd7d25ec98578e7933843c0f07144bf13359fbe0564793984a8f2a",
-      "bytes": 15640
+      "sha256": "8245f3c4bcedaaa50eb475e98585f7c1d018b64e799442b851527a50ca209101",
+      "bytes": 16820
     },
     {
       "path": "ROADMAP.md",
@@ -229,19 +229,24 @@
       "bytes": 2511
     },
     {
+      "path": "docs/RESUBMISSION_CHECKLIST.md",
+      "sha256": "a37855bd244706eaddc7917e30fde3dd3f069058f60824f1570d2fcd75a4c452",
+      "bytes": 3968
+    },
+    {
       "path": "docs/SKILL_SCHEMA.md",
       "sha256": "878352f811f379e9a96575373afd232888dbe404062da13a263eb34fcae4ace8",
       "bytes": 1010
     },
     {
       "path": "docs/design/RESEARCHER_PRODUCT.md",
-      "sha256": "ffe3a49381a8c92e29af3c8ae33a856dcbbc4e670abee16c0dc8aec5a7ceb6cf",
-      "bytes": 2181
+      "sha256": "de8766dfc06e6e879ab8d24689e58e9ca634ee9fd7594765a8d1f84f048272f8",
+      "bytes": 2658
     },
     {
       "path": "docs/design/REVISION_WORKBENCH.md",
-      "sha256": "cbf0ff4285deb72d6d4b5bf723095adf0c6c8e9a10b6779bd8d7d17571f272a7",
-      "bytes": 1576
+      "sha256": "356af26b0d923a43174ea3a8348e8b46514d9f7ce5c5a142f10e595f138a7809",
+      "bytes": 2092
     },
     {
       "path": "docs/evaluation/AUDIT_ADOPTION_RESULTS.md",
@@ -250,8 +255,8 @@
     },
     {
       "path": "docs/evaluation/AUDIT_REGISTRY.md",
-      "sha256": "edb9dd606be66f6fcce6667788fc3e72d85cc9d6e5fb94f366eb8d49525d026d",
-      "bytes": 7742
+      "sha256": "61803714ec83b9a7991539680e5006681827f55cca9718999fb7e71ec874c51b",
+      "bytes": 8105
     },
     {
       "path": "docs/evaluation/EFFECTIVENESS_AND_OPERATING_POLICY.md",
@@ -262,6 +267,11 @@
       "path": "docs/evaluation/HSP_COMPARISON_HARNESS.md",
       "sha256": "6ec8cb572b7839b1808bcb5809ddcf713a2b06c9a6aea91e8c5bc12f15636fd9",
       "bytes": 5512
+    },
+    {
+      "path": "docs/evaluation/RESUBMISSION_CHECKLIST_TEST13.md",
+      "sha256": "c0bf90df1915134d6cc61e1174be2f84d4302cc456fa9dd5ebe2a58c5815aec2",
+      "bytes": 3829
     },
     {
       "path": "docs/evaluation/TOOL_USE_BENCHMARK.md",
@@ -730,8 +740,8 @@
     },
     {
       "path": "scripts/revision_map.py",
-      "sha256": "1ee43a6e81679e18ebff14550b45de99f928bff9ee207bca6ec8b1b12682639e",
-      "bytes": 3654
+      "sha256": "4e4d3bb96c021b162b2689365f3321f927eb0ff88275015dbb46691c3abbe114",
+      "bytes": 3728
     },
     {
       "path": "scripts/revision_workbench.py",
